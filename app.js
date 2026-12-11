@@ -9,7 +9,7 @@ const coursework = {
   groups: [
    ['AI & Machine Learning', 'Machine Learning · Computer Vision and Deep Learning · Text Mining · Information Representation and Knowledge Graphs'],
    ['Computer & Data Science', 'Data Structures and Algorithms · Database Systems · Information Storage and Retrieval · Data Analytics with Python'],
-   ['Mathematics & Statistics', 'Advanced Mathematics I & II · Linear Algebra · Probability Theory and Statistics · Econometrics for Information Management']
+   ['Mathematics & Statistics', 'Advanced Mathematics (B) · Linear Algebra · Probability Theory and Statistics · Econometrics for Information Management']
   ]
  },
  zh: {
@@ -17,7 +17,7 @@ const coursework = {
   groups: [
    ['人工智能与机器学习', '机器学习 · 视觉计算与深度学习 · 文本挖掘技术 · 信息表示与知识图谱'],
    ['计算机与数据科学', '数据结构与算法 · 数据库系统 · 信息存储与检索 · Python数据分析'],
-   ['数学与统计学', '高等数学（一、二） · 线性代数 · 概率统计 · 应用量化分析']
+   ['数学与统计学', '高等数学（B） · 线性代数 · 概率统计 · 应用量化分析']
   ]
  },
  ko: {
@@ -25,7 +25,7 @@ const coursework = {
   groups: [
    ['AI 및 머신러닝', '머신러닝 · 컴퓨터 비전 및 딥러닝 · 텍스트 마이닝 · 정보 표현 및 지식 그래프'],
    ['컴퓨터 및 데이터과학', '자료구조 및 알고리즘 · 데이터베이스 시스템 · 정보 저장 및 검색 · Python 데이터 분석'],
-   ['수학 및 통계학', '고등수학 I·II · 선형대수 · 확률 및 통계 · 응용 계량분석']
+   ['수학 및 통계학', '고등수학(B) · 선형대수 · 확률 및 통계 · 응용 계량분석']
   ]
  }
 };
