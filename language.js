@@ -207,6 +207,7 @@
                     <div class="v10-title">
     <span>${l.title}</span>
     <span class="v104-title-note">${l.note}</span>
+    <span class="v105-compiled">Compiled: 2026.12</span>
 </div>
 
                     <div class="v10-table-scroll">
@@ -243,8 +244,7 @@
                         </div>
 
                         <div class="v103-right">
-                            <span>2026.12</span>
-                            <span class="v103-dot">·</span>
+                            
 
                             <a href="https://www.ets.org/"
                                target="_blank"

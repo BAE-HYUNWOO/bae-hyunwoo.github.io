@@ -666,3 +666,21 @@ body > .v101-floating-popup {
     color: #8a96a5;
     white-space: nowrap;
 }
+
+/* Portfolio V10.5 Compiled Date */
+
+.v101-floating-popup .v10-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.v105-compiled {
+    margin-left: auto;
+    padding-left: 10px;
+    font-size: 10px;
+    font-weight: 400;
+    color: #8a96a5;
+    white-space: nowrap;
+}
