@@ -84,8 +84,82 @@ const researchMethods = {
  ]
 };
 
-function render(lang){const d=window.PROFILE[lang],l=labels[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=d.name+' | Research';document.querySelector('.brand-subtitle').textContent={en:'Personal Academic Website',zh:'个人学术主页',ko:'개인 연구 홈페이지'}[lang];document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('nav').replaceChildren(...[[1,'research'],[5,'skills'],[4,'education'],[3,'experience']].map(([i,id])=>link(i===4?coursework[lang].title:d.sections[i],'#'+id)));const main=$('main');main.replaceChildren();function section(id,title,parent=main){const s=el('section');s.id=id;if(title)s.append(el('h2',title));parent.append(s);return s;}
+function render(lang){const d=window.PROFILE[lang],l=labels[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=d.name+' | Research';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('nav').replaceChildren(...[[1,'research'],[5,'skills'],[4,'education'],[3,'experience']].map(([i,id])=>link(i===4?coursework[lang].title:d.sections[i],'#'+id)));const main=$('main');main.replaceChildren();function section(id,title,parent=main){const s=el('section');s.id=id;if(title)s.append(el('h2',title));parent.append(s);return s;}
 const top=section('profile',null);top.className='top';const bio=el('div',null,'bio');bio.append(el('h1',d.name),el('p', ['Hyunwoo Bae','裴贤优','배현우'].filter(n=>n!==d.name).join(' · '),'native'),el('p',d.affiliation,'affiliation'),el('p',d.edu,'muted'),link('GitHub ↗','https://github.com/BAE-HYUNWOO'));top.append(bio);const langs=el('div',null,'language-panel');langs.append(el('h2',l[0]));d.scores.slice(0,3).forEach(([name,score],i)=>{const row=el('div',null,'score');const info=el('div',null,'language-info');info.append(el('span',['한국어','中文','English'][i],'language-name'),el('small',i===0?'':name.split(' · ').slice(1).join(' · ')));row.append(info,el('strong',score));langs.append(row)});top.append(langs);
 const research=section('research',d.sections[1]);research.append(el('p',d.interests,'interests'));const projects=el('div',null,'grid research-grid');d.projects.forEach((p,i)=>{const a=el('article',null,'project');const head=el('div',null,'project-head');head.append(el('h3',p[0]),el('span',p[1],'status'));a.append(head,el('p',researchTopics[lang][i],'project-topic'),el('p',researchMethods[lang][i],'project-methods'));if(p[3])a.append(link(d.code+' ↗',p[3]));projects.append(a)});research.append(projects);
 const bottom=el('div',null,'grid bottom');main.append(bottom);const left=el('div');bottom.append(left);const edu=section('education',coursework[lang].title,left);coursework[lang].groups.forEach(([name,items])=>{const a=el('div',null,'entry');const list=el('ul',null,'course-list');items.split(' · ').forEach(t=>list.append(el('li',t)));a.append(el('h3',name),list);edu.append(a)});const right=el('div');bottom.append(right);const exp=section('experience',d.sections[3],right);d.exp.forEach((e,i)=>{const a=el('article',null,'entry');a.append(el('h3',e[0]));if(i===0){collaborators[lang].forEach((t,j)=>a.append(el('p',t,j===2?'muted':null)))}else{a.append(el('p',e[1]))}exp.append(a)});const skills=section('skills',d.sections[5],bottom);bottom.prepend(skills);const skillGrid=el('div',null,'skill-grid');skills.append(skillGrid);[[l[1],['Python','PyTorch','Hugging Face Transformers','LoRA']],[l[2],['Activation Probing','Activation Steering','LLM Evaluation','Multi-Agent Systems','Data Analysis']],[l[3],['Git','Jupyter']]].forEach(([name,items])=>{const a=el('div',null,'entry');a.append(el('h3',name),el('p',items.join(' · ')));skillGrid.append(a)});try{localStorage.setItem('portfolio-lang',lang)}catch(e){}}
 let lang='en';try{const v=localStorage.getItem('portfolio-lang');if(window.PROFILE[v])lang=v}catch(e){}document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.lang)));try { render(lang); } catch (error) { console.error(error); $('main').textContent = 'Unable to load profile. Please refresh the page.'; }
+
+
+/* Portfolio V7 interactions */
+
+(function () {
+    const professorLinks = [
+        {
+            names: ['Yi Bu', 'Bu Yi', '\u6b65\u4e00'],
+            url: 'https://im.pku.edu.cn/szll/syry/zzjspx/50122im348935.htm'
+        },
+        {
+            names: ['Jiqun Liu', '\u5218\u6d4e\u7fa4', '\u5289\u6fdf\u7fa4'],
+            url: 'https://jiqunl.github.io/me/'
+        }
+    ];
+
+    function enhance() {
+        const experience = document.querySelector('#experience');
+
+        if (experience) {
+            experience.querySelectorAll('p').forEach(p => {
+                if (p.querySelector('a')) return;
+
+                const original = p.textContent;
+
+                for (const professor of professorLinks) {
+                    const name = professor.names.find(n => original.includes(n));
+
+                    if (!name) continue;
+
+                    const index = original.indexOf(name);
+                    const a = document.createElement('a');
+
+                    a.href = professor.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'professor-link';
+                    a.textContent = name;
+
+                    p.replaceChildren(
+                        document.createTextNode(original.slice(0, index)),
+                        a,
+                        document.createTextNode(original.slice(index + name.length))
+                    );
+
+                    break;
+                }
+            });
+        }
+
+        document.querySelectorAll('.project').forEach(card => {
+            if (card.dataset.v7 === 'true') return;
+
+            card.dataset.v7 = 'true';
+
+            const status = card.querySelector('.status');
+
+            if (status) {
+                status.classList.add('research-status');
+            }
+        });
+    }
+
+    enhance();
+
+    const main = document.querySelector('main');
+
+    if (main) {
+        new MutationObserver(enhance).observe(main, {
+            childList: true,
+            subtree: true
+        });
+    }
+})();
