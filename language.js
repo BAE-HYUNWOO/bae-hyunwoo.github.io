@@ -266,7 +266,11 @@
                             <a href="https://www.xdf.cn/"
                                target="_blank"
                                rel="noopener noreferrer">新东方</a>
-                        </div>
+                        
+<a href="https://www.coe.int/en/web/common-european-framework-reference-languages"
+   target="_blank"
+   rel="noopener noreferrer">CEFR (CoE)</a>
+</div>
                     </div>
             </div>`;
     }
@@ -578,9 +582,7 @@
 
                     cell.textContent = level || "…";
 
-                    if (level === "B2") {
-                        cell.classList.add("v111-cefr-personal");
-                    }
+                    
                 }
 
                 row.insertBefore(cell, first);

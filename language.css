@@ -802,12 +802,23 @@ img.v8-preview {
     color: #52677c;
 }
 
-.v10-table td.v111-cefr-personal {
-    background: #dce8f4;
-    color: #244b70;
-    font-weight: 600;
-}
+
 
 body > .v101-floating-popup {
     max-width: min(860px, calc(100vw - 24px)) !important;
+}
+
+/* Portfolio V11.2 CEFR Source */
+
+.v10-table td.v111-cefr {
+    background: transparent !important;
+    color: #52677c;
+}
+
+.v101-floating-popup .v103-footer {
+    gap: 8px;
+}
+
+.v101-floating-popup .v103-right {
+    gap: 4px;
 }
