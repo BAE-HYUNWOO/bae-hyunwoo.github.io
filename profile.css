@@ -1,0 +1,29 @@
+/* Portfolio V12 Profile Photo */
+
+.v120-profile-panel {
+    display: flow-root;
+}
+
+.v120-profile-photo {
+    float: left;
+    display: block;
+
+    width: 132px;
+    height: 198px;
+
+    object-fit: cover;
+    object-position: center bottom;
+
+    margin: 0 22px 4px 0;
+
+    border-radius: 5px;
+    border: 1px solid #e0e5ea;
+}
+
+@media (max-width: 600px) {
+    .v120-profile-photo {
+        width: 94px;
+        height: 141px;
+        margin-right: 14px;
+    }
+}
