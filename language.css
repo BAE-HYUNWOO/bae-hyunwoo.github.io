@@ -717,3 +717,37 @@ body > .v101-floating-popup {
     width: 10px;
     height: 10px;
 }
+
+/* Portfolio V10.8 Icon Position Fix */
+
+.v10-row-wrap {
+    position: relative !important;
+}
+
+.v10-row-wrap > .v8-language-row {
+    position: relative;
+    min-height: 44px;
+}
+
+.v10-row-wrap > .v10-concordance {
+    position: absolute !important;
+    top: 22px !important;
+    right: 23px !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    height: 22px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.v10-concordance .v10-info {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 20px !important;
+    height: 22px !important;
+    flex-shrink: 0;
+}
