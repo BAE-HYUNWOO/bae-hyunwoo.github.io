@@ -183,3 +183,299 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Portfolio V5 */
+
+.bar, main, footer {
+    width: 84%;
+    max-width: 1440px;
+    padding-inline: 24px;
+}
+
+body {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.bar {
+    min-height: 54px;
+    gap: 24px;
+}
+
+nav {
+    gap: 18px;
+}
+
+nav a {
+    font-size: 13px;
+}
+
+main {
+    padding-top: 24px;
+    padding-bottom: 12px;
+}
+
+section {
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 4px;
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+h3 {
+    margin-bottom: 4px;
+}
+
+p {
+    margin-bottom: 5px;
+}
+
+.top {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 40px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+}
+
+.affiliation {
+    margin-top: 9px;
+}
+
+.language-panel {
+    padding-left: 24px;
+}
+
+.language-panel h2 {
+    font-size: 17px;
+}
+
+.language-info {
+    display: grid;
+    grid-template-columns: 84px minmax(0,1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.language-info small {
+    font-size: 13px;
+}
+
+.language-name {
+    font-size: 16px;
+}
+
+.score {
+    padding: 7px 0;
+}
+
+.score strong {
+    font-size: 17px;
+}
+
+.interests {
+    margin-bottom: 10px;
+}
+
+.research-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.project {
+    padding: 13px 15px;
+    min-width: 0;
+    border-left-width: 3px;
+}
+
+.project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    margin-bottom: 6px;
+}
+
+.project-head h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.project-head .status {
+    font-size: 12px !important;
+    margin: 0;
+    color: var(--muted);
+}
+
+.project .project-topic {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.project .project-methods {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 3px;
+}
+
+.project a {
+    padding-top: 5px;
+}
+
+.bottom {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    padding-top: 17px;
+    margin-bottom: 0;
+}
+
+.bottom section {
+    margin-bottom: 10px;
+}
+
+.bottom .entry {
+    margin-bottom: 10px;
+}
+
+.bottom h3 {
+    font-size: 16px;
+}
+
+.course-list {
+    margin-top: 4px;
+    gap: 3px 14px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.course-list li {
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+#experience {
+    border: 0;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+#experience .entry p {
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+#skills {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr .65fr;
+    gap: 24px;
+}
+
+.skill-grid .entry {
+    margin: 0;
+    min-width: 0;
+}
+
+.skill-grid h3 {
+    font-size: 15px;
+}
+
+.skill-grid p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+}
+
+footer {
+    padding-block: 10px;
+}
+
+@media (max-width: 1100px) {
+    .bar, main, footer {
+        width: 94%;
+        padding-inline: 18px;
+    }
+
+    .research-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .bottom {
+        gap: 24px;
+    }
+
+    .course-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .research-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .course-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .bar, main, footer {
+        width: 100%;
+        padding-inline: 18px;
+    }
+
+    .bar {
+        gap: 10px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .top, .bottom, .research-grid, .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .language-panel {
+        padding-left: 0;
+    }
+
+    .course-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .skill-grid {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .course-list {
+        grid-template-columns: 1fr;
+    }
+}
