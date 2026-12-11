@@ -693,3 +693,27 @@ body > .v101-floating-popup {
     color: #7a8797;
     white-space: nowrap;
 }
+
+/* Portfolio V10.7 Footer Readability */
+
+.v101-floating-popup .v103-footer {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #64748b;
+    gap: 10px;
+}
+
+.v101-floating-popup .v106-source-label {
+    font-size: inherit;
+    color: #64748b;
+}
+
+.v101-floating-popup .v103-right a {
+    font-size: inherit;
+    color: #527496;
+}
+
+.v101-floating-popup .v103-swatch {
+    width: 10px;
+    height: 10px;
+}
