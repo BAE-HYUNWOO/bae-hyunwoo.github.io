@@ -1,1 +1,1 @@
-Nine logo images supplied by the site owner. Marks belong to their respective owners; no endorsement implied. Publication permission for university and exam marks has not been independently verified. Existing Git logo: Jason Long, CC BY 3.0 (https://git-scm.com/downloads/logos).
+University logos supplied by user; publication permission must be confirmed. Technology marks identify tools only. Git logo attribution: Jason Long, CC BY 3.0, https://git-scm.com/downloads/logos. No endorsement implied.
