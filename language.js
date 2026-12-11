@@ -132,7 +132,7 @@
                 note: "참고용 환산",
                 missing: "— 신뢰할 만한 대응 점수 없음.",
                 date: "2026년 12월 기준",
-                sources: "참고 출처"
+                sources: "참고출처"
             }
         }[lang];
 
@@ -244,6 +244,7 @@
                         </div>
 
                         <div class="v103-right">
+    <span class="v106-source-label">${l.sources}${lang === "zh" ? "：" : ":"}</span>
                             
 
                             <a href="https://www.ets.org/"

@@ -684,3 +684,12 @@ body > .v101-floating-popup {
     color: #8a96a5;
     white-space: nowrap;
 }
+
+/* Portfolio V10.6 Source Label */
+
+.v106-source-label {
+    font-size: inherit;
+    font-weight: 400;
+    color: #7a8797;
+    white-space: nowrap;
+}
