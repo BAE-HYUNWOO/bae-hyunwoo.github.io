@@ -324,95 +324,169 @@
                 ${languageRow("en",t.english,"IELTS - 6.5",t)}
             </div>`;
 
+        // V10.1: viewport-level hover popup
+
+        document.querySelectorAll(".v101-floating-popup")
+            .forEach(el => el.remove());
+
+        if (window.__v101Cleanup) {
+            window.__v101Cleanup();
+        }
+
         const info = panel.querySelector(".v10-info");
         const popup = panel.querySelector(".v10-popup");
 
         if (info && popup) {
-            let closeTimer;
-            let pinned = false;
+
+            const score = panel.querySelector(
+                '[data-language="en"] .v8-summary-score'
+            );
+
+            popup.classList.add("v101-floating-popup");
+            document.body.appendChild(popup);
+
+            let closeTimer = null;
+            const controller = new AbortController();
+            const opts = {signal: controller.signal};
 
             function openPopup() {
                 clearTimeout(closeTimer);
 
                 popup.hidden = false;
-
-                const rect = info.getBoundingClientRect();
-                const w = popup.offsetWidth;
-                const h = popup.offsetHeight;
-
-                let left = rect.right - w;
-                left = Math.max(
-                    12,
-                    Math.min(left, window.innerWidth - w - 12)
+                popup.style.setProperty(
+                    "display", "block", "important"
                 );
 
-                let top = rect.bottom + 8;
+                const anchor = info.getBoundingClientRect();
+                const width = popup.offsetWidth;
+                const height = popup.offsetHeight;
 
-                if (top + h > window.innerHeight - 12) {
-                    top = rect.top - h - 8;
+                let left = anchor.right - width;
+
+                left = Math.max(
+                    12,
+                    Math.min(
+                        left,
+                        window.innerWidth - width - 12
+                    )
+                );
+
+                let top = anchor.bottom + 8;
+
+                if (top + height > window.innerHeight - 12) {
+                    top = anchor.top - height - 8;
                 }
 
+                top = Math.max(
+                    12,
+                    Math.min(
+                        top,
+                        window.innerHeight - height - 12
+                    )
+                );
+
                 popup.style.left = left + "px";
-                popup.style.top = Math.max(12, top) + "px";
+                popup.style.top = top + "px";
 
                 info.setAttribute("aria-expanded", "true");
             }
 
             function closePopup() {
                 clearTimeout(closeTimer);
-                pinned = false;
+
                 popup.hidden = true;
+                popup.style.setProperty(
+                    "display", "none", "important"
+                );
+
                 info.setAttribute("aria-expanded", "false");
             }
 
             function delayedClose() {
                 clearTimeout(closeTimer);
-                if (!pinned) {
-                    closeTimer = setTimeout(closePopup, 220);
-                }
+
+                closeTimer = setTimeout(() => {
+
+                    if (
+                        info.matches(":hover") ||
+                        popup.matches(":hover") ||
+                        (score && score.matches(":hover"))
+                    ) {
+                        return;
+                    }
+
+                    closePopup();
+
+                }, 280);
             }
 
-            info.addEventListener("mouseenter", openPopup);
-            info.addEventListener("mouseleave", delayedClose);
-            info.addEventListener("focus", openPopup);
-            info.addEventListener("blur", delayedClose);
+            // Instant hover
+            [info, score].filter(Boolean).forEach(el => {
 
-            popup.addEventListener("mouseenter", () => {
-                clearTimeout(closeTimer);
+                el.addEventListener(
+                    "mouseenter", openPopup, opts
+                );
+
+                el.addEventListener(
+                    "mouseleave", delayedClose, opts
+                );
+
             });
 
-            popup.addEventListener("mouseleave", delayedClose);
+            // Keep popup visible while reading
+            popup.addEventListener(
+                "mouseenter",
+                () => clearTimeout(closeTimer),
+                opts
+            );
+
+            popup.addEventListener(
+                "mouseleave", delayedClose, opts
+            );
+
+            // Keyboard and mobile support
+            info.addEventListener("focus", openPopup, opts);
+            info.addEventListener("blur", delayedClose, opts);
 
             info.addEventListener("click", e => {
                 e.preventDefault();
                 e.stopPropagation();
-
-                if (pinned) {
-                    closePopup();
-                } else {
-                    pinned = true;
-                    openPopup();
-                }
-            });
-
-            panel.addEventListener("keydown", e => {
-                if (e.key === "Escape") closePopup();
-            });
+                openPopup();
+            }, opts);
 
             document.addEventListener("pointerdown", e => {
-                if (!info.isConnected) return;
 
-                if (!popup.contains(e.target) &&
-                    !info.contains(e.target)) {
+                if (
+                    !popup.contains(e.target) &&
+                    !info.contains(e.target) &&
+                    !(score && score.contains(e.target))
+                ) {
                     closePopup();
                 }
-            });
+
+            }, opts);
+
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") closePopup();
+            }, opts);
 
             window.addEventListener("resize", () => {
-                if (info.isConnected && !popup.hidden) {
-                    openPopup();
+                if (!popup.hidden) openPopup();
+            }, opts);
+
+            window.addEventListener("scroll", e => {
+                if (!popup.contains(e.target)) {
+                    closePopup();
                 }
-            });
+            }, {capture:true, signal:controller.signal});
+
+            window.__v101Cleanup = () => {
+                clearTimeout(closeTimer);
+                controller.abort();
+                popup.remove();
+            };
+
+            closePopup();
         }
         panel.querySelectorAll("button[data-language]").forEach(btn => {
             btn.addEventListener("click", () => {

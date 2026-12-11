@@ -509,3 +509,90 @@ button.v8-language-row:focus-visible {
         padding: 7px 6px;
     }
 }
+
+/* Portfolio V10.1 Hover Fix */
+
+.v10-concordance {
+    z-index: 20;
+    pointer-events: auto !important;
+}
+
+.v10-info {
+    position: relative;
+    z-index: 21;
+    pointer-events: auto !important;
+    cursor: help;
+}
+
+.v10-info svg {
+    pointer-events: none;
+}
+
+[data-language="en"] .v8-summary-score {
+    cursor: help;
+}
+
+body > .v101-floating-popup {
+    position: fixed !important;
+    z-index: 2147483647 !important;
+
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+
+    transform: none !important;
+    margin: 0 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+
+    padding: 16px;
+    background: #ffffff;
+
+    border: 1px solid #d9e1eb;
+    border-radius: 8px;
+
+    box-shadow:
+        0 6px 24px rgba(25,45,70,.16);
+
+    transition: none !important;
+    animation: none !important;
+}
+
+body > .v101-floating-popup[hidden] {
+    display: none !important;
+}
+
+.v101-floating-popup .v10-table {
+    width: 100%;
+    font-size: 12px;
+}
+
+.v101-floating-popup .v10-table th {
+    padding: 9px 12px;
+}
+
+.v101-floating-popup .v10-table td {
+    padding: 8px 12px;
+}
+
+.v101-floating-popup .v10-title {
+    margin-bottom: 10px;
+}
+
+.v101-floating-popup .v10-note {
+    max-width: 680px;
+}
+
+@media (max-width: 600px) {
+    body > .v101-floating-popup {
+        width: calc(100vw - 24px);
+        padding: 12px;
+    }
+
+    .v101-floating-popup .v10-table th,
+    .v101-floating-popup .v10-table td {
+        padding: 7px 6px;
+    }
+}
