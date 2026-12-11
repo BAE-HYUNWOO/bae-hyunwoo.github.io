@@ -205,8 +205,9 @@
 
                 <div class="v10-popup" hidden>
                     <div class="v10-title">
-                        ${l.title}
-                    </div>
+    <span>${l.title}</span>
+    <span class="v104-title-note">${l.note}</span>
+</div>
 
                     <div class="v10-table-scroll">
                         <table class="v10-table">
@@ -238,8 +239,7 @@
                         <div class="v103-left">
                             <span class="v103-swatch"></span>
                             <span>${l.legend}</span>
-                            <span class="v103-dot">·</span>
-                            <span>${l.note}</span>
+                            
                         </div>
 
                         <div class="v103-right">

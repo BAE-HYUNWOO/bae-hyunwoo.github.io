@@ -651,3 +651,18 @@ body > .v101-floating-popup[hidden] {
 body > .v101-floating-popup {
     padding: 12px !important;
 }
+
+/* Portfolio V10.4 Title Note */
+
+.v101-floating-popup .v10-title {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+}
+
+.v104-title-note {
+    font-size: 10px;
+    font-weight: 400;
+    color: #8a96a5;
+    white-space: nowrap;
+}
