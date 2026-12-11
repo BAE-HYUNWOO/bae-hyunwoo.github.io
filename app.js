@@ -3,8 +3,53 @@ const $=id=>document.getElementById(id);
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
 function link(text,url){const n=el('a',text);n.href=url;return n;}
 const labels={en:['Language proficiency','Programming & ML','Research methods','Tools','Research interests'],zh:['语言能力','编程与机器学习','研究方法','研究工具','研究方向'],ko:['어학 역량','프로그래밍 및 머신러닝','연구 방법','연구 도구','연구 분야']};
-function render(lang){const d=window.PROFILE[lang],l=labels[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=d.name+' | Research';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('nav').replaceChildren(...[[1,'research'],[4,'education'],[5,'skills']].map(([i,id])=>link(d.sections[i],'#'+id)));const main=$('main');main.replaceChildren();function section(id,title,parent=main){const s=el('section');s.id=id;if(title)s.append(el('h2',title));parent.append(s);return s;}
-const top=section('profile',null);top.className='top';const bio=el('div',null,'bio');bio.append(el('h1',d.name),el('p', ['Hyunwoo Bae','裴贤优','배현우'].filter(n=>n!==d.name).join(' · '),'native'),el('p',d.affiliation,'affiliation'),el('p',d.edu.split(' · ')[0],'muted'),link('GitHub ↗','https://github.com/BAE-HYUNWOO'));top.append(bio);const langs=el('div',null,'language-panel');langs.append(el('h2',l[0]));d.scores.slice(0,3).forEach(([name,score],i)=>{const row=el('div',null,'score');const info=el('div',null,'language-info');info.append(el('span',['한국어','中文','English'][i],'language-name'),el('small',i===0?name:name.split(' · ').slice(1).join(' · ')));row.append(info,el('strong',score));langs.append(row)});top.append(langs);
+const coursework = {
+ en: {
+  title: 'Selected Coursework',
+  groups: [
+   ['AI & Machine Learning', 'Machine Learning · Computer Vision and Deep Learning · Text Mining · Information Representation and Knowledge Graphs'],
+   ['Computer & Data Science', 'Data Structures and Algorithms · Database Systems · Information Storage and Retrieval · Data Analytics with Python'],
+   ['Mathematics & Statistics', 'Advanced Mathematics I & II · Linear Algebra · Probability Theory and Statistics · Econometrics for Information Management']
+  ]
+ },
+ zh: {
+  title: '主要修读课程',
+  groups: [
+   ['人工智能与机器学习', '机器学习 · 视觉计算与深度学习 · 文本挖掘技术 · 信息表示与知识图谱'],
+   ['计算机与数据科学', '数据结构与算法 · 数据库系统 · 信息存储与检索 · Python数据分析'],
+   ['数学与统计学', '高等数学（一、二） · 线性代数 · 概率统计 · 应用量化分析']
+  ]
+ },
+ ko: {
+  title: '주요 이수 과목',
+  groups: [
+   ['AI 및 머신러닝', '머신러닝 · 컴퓨터 비전 및 딥러닝 · 텍스트 마이닝 · 정보 표현 및 지식 그래프'],
+   ['컴퓨터 및 데이터과학', '자료구조 및 알고리즘 · 데이터베이스 시스템 · 정보 저장 및 검색 · Python 데이터 분석'],
+   ['수학 및 통계학', '고등수학 I·II · 선형대수 · 확률 및 통계 · 응용 계량분석']
+  ]
+ }
+};
+
+const collaborators = {
+ en: [
+  'Prof. Yi Bu (Peking University)',
+  'Prof. Jiqun Liu (University of Wisconsin–Milwaukee)',
+  'Experimental Design · Model Implementation · Evaluation · Manuscript Preparation'
+ ],
+ zh: [
+  '步一教授（北京大学）',
+  '刘济群教授（威斯康星大学密尔沃基分校）',
+  '实验设计 · 模型实现 · 评测分析 · 论文撰写'
+ ],
+ ko: [
+  '步一 교수 (북경대학교)',
+  '刘济群 교수 (위스콘신대학교 밀워키)',
+  '실험 설계 · 모델 구현 · 평가 분석 · 논문 작성'
+ ]
+};
+
+function render(lang){const d=window.PROFILE[lang],l=labels[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=d.name+' | Research';document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('nav').replaceChildren(...[[1,'research'],[4,'education'],[5,'skills']].map(([i,id])=>link(i===4?coursework[lang].title:d.sections[i],'#'+id)));const main=$('main');main.replaceChildren();function section(id,title,parent=main){const s=el('section');s.id=id;if(title)s.append(el('h2',title));parent.append(s);return s;}
+const top=section('profile',null);top.className='top';const bio=el('div',null,'bio');bio.append(el('h1',d.name),el('p', ['Hyunwoo Bae','裴贤优','배현우'].filter(n=>n!==d.name).join(' · '),'native'),el('p',d.affiliation,'affiliation'),el('p',d.edu,'muted'),link('GitHub ↗','https://github.com/BAE-HYUNWOO'));top.append(bio);const langs=el('div',null,'language-panel');langs.append(el('h2',l[0]));d.scores.slice(0,3).forEach(([name,score],i)=>{const row=el('div',null,'score');const info=el('div',null,'language-info');info.append(el('span',['한국어','中文','English'][i],'language-name'),el('small',i===0?'':name.split(' · ').slice(1).join(' · ')));row.append(info,el('strong',score));langs.append(row)});top.append(langs);
 const research=section('research',d.sections[1]);research.append(el('p',d.interests,'interests'));const projects=el('div',null,'grid');d.projects.forEach(p=>{const a=el('article',null,'project');a.append(el('h3',p[0]),el('p',p[1],'status'),el('p',p[2]));if(p[3])a.append(link(d.code+' ↗',p[3]));projects.append(a)});research.append(projects);
-const bottom=el('div',null,'grid bottom');main.append(bottom);const left=el('div');bottom.append(left);const edu=section('education',d.sections[4],left);edu.append(el('h3',d.affiliation),el('p',d.edu.split(' · ').slice(1).join(' · '),'muted'));const exp=section('experience',d.sections[3],left);d.exp.forEach(e=>{const a=el('article',null,'entry');a.append(el('h3',e[0]),el('p',e[1]));exp.append(a)});const right=el('div');bottom.append(right);const skills=section('skills',d.sections[5],right);[[l[1],['Python','PyTorch','Hugging Face Transformers','LoRA']],[l[2],['Activation Probing','Activation Steering','LLM Evaluation','Multi-Agent Systems','Data Analysis']],[l[3],['Git','Jupyter']]].forEach(([name,items])=>{const a=el('div',null,'entry');a.append(el('h3',name),el('p',items.join(' · ')));skills.append(a)});try{localStorage.setItem('portfolio-lang',lang)}catch(e){}}
+const bottom=el('div',null,'grid bottom');main.append(bottom);const left=el('div');bottom.append(left);const edu=section('education',coursework[lang].title,left);coursework[lang].groups.forEach(([name,items])=>{const a=el('div',null,'entry');a.append(el('h3',name),el('p',items));edu.append(a)});const exp=section('experience',d.sections[3],left);d.exp.forEach((e,i)=>{const a=el('article',null,'entry');a.append(el('h3',e[0]));if(i===0){collaborators[lang].forEach((t,j)=>a.append(el('p',t,j===2?'muted':null)))}else{a.append(el('p',e[1]))}exp.append(a)});const right=el('div');bottom.append(right);const skills=section('skills',d.sections[5],right);[[l[1],['Python','PyTorch','Hugging Face Transformers','LoRA']],[l[2],['Activation Probing','Activation Steering','LLM Evaluation','Multi-Agent Systems','Data Analysis']],[l[3],['Git','Jupyter']]].forEach(([name,items])=>{const a=el('div',null,'entry');a.append(el('h3',name),el('p',items.join(' · ')));skills.append(a)});try{localStorage.setItem('portfolio-lang',lang)}catch(e){}}
 let lang='en';try{const v=localStorage.getItem('portfolio-lang');if(window.PROFILE[v])lang=v}catch(e){}document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.lang)));try { render(lang); } catch (error) { console.error(error); $('main').textContent = 'Unable to load profile. Please refresh the page.'; }
