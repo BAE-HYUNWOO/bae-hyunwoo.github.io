@@ -112,24 +112,24 @@
         const l = {
             en: {
                 title: "English Proficiency Score Concordance",
-                legend: "Personal score range",
-                note: "Approximate comparison. TOEIC is CEFR-based; CET scores follow institutional criteria rather than official test equivalence.",
+                legend: "My score range",
+                note: "Approximate alignment",
                 missing: "— No reliable corresponding score available.",
                 date: "As of December 2026",
                 sources: "Sources"
             },
             zh: {
                 title: "英语考试成绩对照表",
-                legend: "个人成绩所在区间",
-                note: "仅供参考。TOEIC基于CEFR等级，四六级依据院校认可标准，并非官方等值换算。",
+                legend: "个人成绩区间",
+                note: "仅供参考",
                 missing: "— 暂无可靠的对应分数。",
                 date: "截至2026年12月",
                 sources: "参考来源"
             },
             ko: {
                 title: "영어시험 점수 환산표",
-                legend: "개인 성적 해당 구간",
-                note: "참고용 비교표. TOEIC은 CEFR 기준, CET는 대학별 인정 기준이며 공식 등가 환산이 아닙니다.",
+                legend: "개인 성적 구간",
+                note: "참고용 환산",
                 missing: "— 신뢰할 만한 대응 점수 없음.",
                 date: "2026년 12월 기준",
                 sources: "참고 출처"
@@ -234,28 +234,39 @@
                         </table>
                     </div>
 
-                    <div class="v10-legend">
-                        <span></span>${l.legend}
-                    </div>
+                                        <div class="v103-footer">
+                        <div class="v103-left">
+                            <span class="v103-swatch"></span>
+                            <span>${l.legend}</span>
+                            <span class="v103-dot">·</span>
+                            <span>${l.note}</span>
+                        </div>
 
-                    <div class="v10-note">
-                        ${l.note}<br>${l.missing}
-                    </div>
+                        <div class="v103-right">
+                            <span>2026.12</span>
+                            <span class="v103-dot">·</span>
 
-                    <div class="v10-footer">
-                        <div>${l.date}</div>
-                        <div class="v10-sources">
-                            ${l.sources}:
-                            ${sources.map(s => `
-                                <a href="${s[1]}"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    ${s[0]}
-                                </a>
-                            `).join("")}
+                            <a href="https://www.ets.org/"
+                               target="_blank"
+                               rel="noopener noreferrer">ETS</a>
+
+                            <a href="https://ielts.org/"
+                               target="_blank"
+                               rel="noopener noreferrer">IELTS</a>
+
+                            <a href="https://www.cambridgeenglish.org/"
+                               target="_blank"
+                               rel="noopener noreferrer">Cambridge</a>
+
+                            <a href="https://www.aqnu.edu.cn/"
+                               target="_blank"
+                               rel="noopener noreferrer">安庆师范大学</a>
+
+                            <a href="https://www.xdf.cn/"
+                               target="_blank"
+                               rel="noopener noreferrer">新东方</a>
                         </div>
                     </div>
-                </div>
             </div>`;
     }
     function languageRow(key, name, score, t) {
