@@ -2,19 +2,19 @@
     const records = {
         cn: [
             ["HSK 6", "243/300", "2026.07.18",
-             "L/R/W: 78/92/73", null],
+             "L/R/W: 78/92/73", "certificates/hsk-2026.png"],
             ["HSK 6", "218/300", "2022.02.19",
-             "L/R/W: 80/72/66", null],
+             "L/R/W: 80/72/66", "certificates/hsk-2022.png"],
             ["HSK 6", "188/300", "2020.10.17",
-             "L/R/W: 68/56/64", null]
+             "L/R/W: 68/56/64", "certificates/hsk-2020.png"]
         ],
         en: [
             ["TOEFL", "4.5/6 (90/120)", "2026.12.06",
-             "L/R/W/S: 5/4/5/3.5", null],
+             "L/R/W/S: 5/4/5/3.5", "certificates/toefl-2026.png"],
             ["TOEIC", "860/990", "2026.02.28",
-             "LC/RC: 450/410", null],
+             "LC/RC: 450/410", "certificates/toeic-2026.png"],
             ["IELTS", "6.5/9", "2024.08.24",
-             "L/R/W/S: 7/6.5/6.5/6.5", null]
+             "L/R/W/S: 7/6.5/6.5/6.5", "certificates/ielts-2024.png"]
         ]
     };
 

@@ -751,3 +751,40 @@ body > .v101-floating-popup {
     height: 22px !important;
     flex-shrink: 0;
 }
+
+/* Portfolio V11 Certificate Preview */
+
+.v8-proof.available {
+    color: #527b99;
+    opacity: 1;
+    cursor: pointer;
+}
+
+.v8-proof.available:hover {
+    color: #173e5c;
+}
+
+.v8-proof .v8-preview {
+    z-index: 99999;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    padding: 5px;
+    background: #ffffff;
+    border: 1px solid #dce3e9;
+    border-radius: 5px;
+    box-shadow: 0 6px 24px rgba(20, 40, 60, 0.15);
+}
+
+.v8-preview img,
+img.v8-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+.v8-proof.available:hover .v8-preview {
+    visibility: visible;
+    opacity: 1;
+}
