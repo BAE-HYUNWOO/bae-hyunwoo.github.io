@@ -530,3 +530,80 @@
         start();
     }
 })();
+/* Portfolio V11.1 CEFR */
+
+(() => {
+    const levels = {
+        "6.0": "C2",
+        "5.5": "C1",
+        "5.0": "C1",
+        "4.5": "B2",
+        "4.0": "B2",
+        "3.5": "B1",
+        "3.0": "B1",
+        "2.5": "A2",
+        "2.0": "A2",
+        "1.5": "A1",
+        "1.0": "A1"
+    };
+
+    function addCEFR() {
+        document.querySelectorAll(".v10-table").forEach(table => {
+            if (table.dataset.cefrAdded === "true") return;
+
+            const rows = Array.from(table.rows);
+            if (!rows.length) return;
+
+            table.dataset.cefrAdded = "true";
+
+            rows.forEach((row, index) => {
+                const first = row.cells[0];
+                if (!first) return;
+
+                const cell = document.createElement(
+                    index === 0 ? "th" : "td"
+                );
+
+                cell.className = "v111-cefr";
+
+                if (index === 0) {
+                    cell.textContent = "CEFR";
+                } else {
+                    const score = first.textContent.trim()
+                        .match(/^\d+(?:\.\d+)?/);
+
+                    const level = score
+                        ? levels[Number(score[0]).toFixed(1)]
+                        : null;
+
+                    cell.textContent = level || "…";
+
+                    if (level === "B2") {
+                        cell.classList.add("v111-cefr-personal");
+                    }
+                }
+
+                row.insertBefore(cell, first);
+            });
+        });
+    }
+
+    const observer = new MutationObserver(addCEFR);
+
+    function init() {
+        addCEFR();
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();
+
+/* End V11.1 CEFR */
