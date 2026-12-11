@@ -1,0 +1,7 @@
+Logos identify tools used, not sponsorship or endorsement.
+Git logo by Jason Long, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ; https://git-scm.com/downloads/logos
+Python: Python Software Foundation https://www.python.org/psf/trademarks/
+Jupyter: LF Charities https://jupyter.org/governance/trademarks/
+GitHub: https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy
+Hugging Face: https://huggingface.co/brand
+University and exam logos and PyTorch omitted pending clearance.
