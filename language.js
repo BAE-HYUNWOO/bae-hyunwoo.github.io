@@ -105,104 +105,183 @@
 
 
     function englishComparison(t) {
-        const localized = {
-            en: [
-                "English proficiency comparison",
-                "Test", "Score range", "My score",
-                "Not taken / not reported",
-                "Score scales are not direct equivalents."
-            ],
-            zh: [
-                "\u82f1\u8bed\u8003\u8bd5\u5bf9\u6bd4",
-                "\u8003\u8bd5", "\u5206\u6570\u8303\u56f4",
-                "\u4e2a\u4eba\u6210\u7ee9",
-                "\u672a\u53c2\u52a0\u6216\u672a\u516c\u5f00",
-                "\u4e0d\u540c\u8003\u8bd5\u5206\u6570\u4e0d\u80fd\u76f4\u63a5\u7b49\u540c\u3002"
-            ],
-            ko: [
-                "\uc601\uc5b4\uc2dc\ud5d8 \ube44\uad50",
-                "\uc2dc\ud5d8", "\uc810\uc218 \ubc94\uc704",
-                "\uac1c\uc778 \uc131\uc801",
-                "\ubbf8\uc751\uc2dc \ub610\ub294 \ubbf8\uacf5\uac1c",
-                "\uc2dc\ud5d8\ubcc4 \uc810\uc218\ub294 \uc9c1\uc811 \ub4f1\uce58\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
-            ]
-        };
-
         const lang = Object.keys(labels).find(
-            key => labels[key] === t
+            k => labels[k] === t
         ) || "en";
 
-        const l = localized[lang];
+        const l = {
+            en: {
+                title: "English Proficiency Score Concordance",
+                legend: "Personal score range",
+                note: "Approximate comparison. TOEIC is CEFR-based; CET scores follow institutional criteria rather than official test equivalence.",
+                missing: "— No reliable corresponding score available.",
+                date: "As of December 2026",
+                sources: "Sources"
+            },
+            zh: {
+                title: "英语考试成绩对照表",
+                legend: "个人成绩所在区间",
+                note: "仅供参考。TOEIC基于CEFR等级，四六级依据院校认可标准，并非官方等值换算。",
+                missing: "— 暂无可靠的对应分数。",
+                date: "截至2026年12月",
+                sources: "参考来源"
+            },
+            ko: {
+                title: "영어시험 점수 환산표",
+                legend: "개인 성적 해당 구간",
+                note: "참고용 비교표. TOEIC은 CEFR 기준, CET는 대학별 인정 기준이며 공식 등가 환산이 아닙니다.",
+                missing: "— 신뢰할 만한 대응 점수 없음.",
+                date: "2026년 12월 기준",
+                sources: "참고 출처"
+            }
+        }[lang];
 
-        const exams = [
-            ["TOEFL iBT", "1-6", "4.5"],
-            ["IELTS Academic", "0-9", "6.5"],
-            ["Cambridge English", "80-230", null],
-            ["TOEIC L&R", "10-990", "860"],
-            ["TEM-4 (\u4e13\u56db)", "0-100", null],
-            ["TEM-8 (\u4e13\u516b)", "0-100", null],
-            ["PTE Academic", "10-90", null],
-            ["Duolingo English Test", "10-160", null],
-            ["CET-4 (\u56db\u7ea7)", "710 max", null],
-            ["CET-6 (\u516d\u7ea7)", "710 max", null]
+        const headers = [
+            "TOEFL 2026 (Legacy)",
+            "IELTS",
+            "TOEIC",
+            "CET-6 六级",
+            "CET-4 四级",
+            "Cambridge"
         ];
 
+        const rows = [
+            ["6.0 (114–120)", "8.0–9.0", "—",
+             "—", "—", "200–230"],
+
+            ["5.5 (107–113)", "7.5", "945–990",
+             "580+", "—", "191–199"],
+
+            ["5.0 (95–106)", "7.0", "945–990",
+             "530–579", "580+", "185–190"],
+
+            ["4.5 (86–94)", "6.5", "785–940",
+             "480–529", "530–579", "176–184"],
+
+            ["4.0 (72–85)", "6.0", "785–940",
+             "425–479", "480–529", "169–175"],
+
+            ["3.5 (58–71)", "5.5", "550–780",
+             "—", "—", "162–168"],
+
+            ["…", "…", "…", "…", "…", "…"]
+        ];
+
+        const sources = [
+            ["ETS TOEFL", "https://www.ets.org/toefl.html"],
+            ["IELTS", "https://ielts.org/"],
+            ["ETS TOEIC", "https://www.ets.org/toeic.html"],
+            ["安庆师范大学", "https://www.aqnu.edu.cn/"],
+            ["新东方", "https://www.xdf.cn/"],
+            ["Cambridge", "https://www.cambridgeenglish.org/"]
+        ];
+
+        function highlighted(i, j) {
+            return (
+                (i === 3 && (j === 0 || j === 1)) ||
+                ((i === 3 || i === 4) && j === 2)
+            );
+        }
+
         return `
-            <div class="v9-comparison">
+            <div class="v10-concordance">
                 <button type="button"
-                        class="v9-comparison-trigger"
-                        aria-expanded="false">
-                    <span>${l[0]}</span>
-                    <span class="v9-info-icon">i</span>
+                        class="v10-info"
+                        aria-label="${l.title}"
+                        aria-expanded="false"
+                        title="${l.title}">
+                    <svg width="15" height="15"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 11v6"/>
+                        <circle cx="12" cy="7.5"
+                                r=".8"
+                                fill="currentColor"/>
+                    </svg>
                 </button>
 
-                <div class="v9-comparison-popup">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>${l[1]}</th>
-                                <th>${l[2]}</th>
-                                <th>${l[3]}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${exams.map(e => `
+                <div class="v10-popup" hidden>
+                    <div class="v10-title">
+                        ${l.title}
+                    </div>
+
+                    <div class="v10-table-scroll">
+                        <table class="v10-table">
+                            <thead>
                                 <tr>
-                                    <td>${e[0]}</td>
-                                    <td>${e[1]}</td>
-                                    <td class="${e[2] ? 'v9-achieved' : 'v9-na'}">
-                                        ${e[2] || '&mdash;'}
-                                    </td>
+                                    ${headers.map(h =>
+                                        `<th>${h}</th>`
+                                    ).join("")}
                                 </tr>
+                            </thead>
+
+                            <tbody>
+                                ${rows.map((row,i) => `
+                                    <tr>
+                                        ${row.map((value,j) => `
+                                            <td class="${
+                                                highlighted(i,j)
+                                                ? "v10-highlight"
+                                                : ""
+                                            }">${value}</td>
+                                        `).join("")}
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="v10-legend">
+                        <span></span>${l.legend}
+                    </div>
+
+                    <div class="v10-note">
+                        ${l.note}<br>${l.missing}
+                    </div>
+
+                    <div class="v10-footer">
+                        <div>${l.date}</div>
+                        <div class="v10-sources">
+                            ${l.sources}:
+                            ${sources.map(s => `
+                                <a href="${s[1]}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    ${s[0]}
+                                </a>
                             `).join("")}
-                        </tbody>
-                    </table>
-                    <div class="v9-note">
-                        &mdash; ${l[4]}<br>
-                        ${l[5]}
+                        </div>
                     </div>
                 </div>
             </div>`;
     }
-
     function languageRow(key, name, score, t) {
         return `
             <div class="v8-language-group">
-                <button type="button"
-                        class="v8-language-row"
-                        data-language="${key}"
-                        aria-expanded="${expanded[key]}">
-                    <strong>${name}</strong>
-                    <span class="v8-summary-score">${score}</span>
-                    <span class="v8-chevron"></span>
-                </button>
+                <div class="v10-row-wrap">
+                    <button type="button"
+                            class="v8-language-row"
+                            data-language="${key}"
+                            aria-expanded="${expanded[key]}">
+                        <strong>${name}</strong>
+                        <span class="v8-summary-score">
+                            ${score}
+                        </span>
+                        <span class="v8-chevron"></span>
+                    </button>
+
+                    ${key === "en" ? englishComparison(t) : ""}
+                </div>
+
                 <div class="v8-details"
                      ${expanded[key] ? "" : "hidden"}>
-                    ${detailRows(key,t)}${key === "en" ? englishComparison(t) : ""}
+                    ${detailRows(key,t)}
                 </div>
             </div>`;
     }
-
     function findPanel() {
         const direct = document.querySelector(".language-panel");
         if (direct) return direct;
@@ -245,21 +324,103 @@
                 ${languageRow("en",t.english,"IELTS - 6.5",t)}
             </div>`;
 
-        panel.querySelectorAll(".v9-comparison-trigger").forEach(btn => {
-            btn.addEventListener("click", () => {
-                const opened = btn.getAttribute("aria-expanded") === "true";
-                btn.setAttribute("aria-expanded", String(!opened));
-                btn.parentElement.classList.toggle("v9-open", !opened);
-            });
-        });
+        const info = panel.querySelector(".v10-info");
+        const popup = panel.querySelector(".v10-popup");
 
+        if (info && popup) {
+            let closeTimer;
+            let pinned = false;
+
+            function openPopup() {
+                clearTimeout(closeTimer);
+
+                popup.hidden = false;
+
+                const rect = info.getBoundingClientRect();
+                const w = popup.offsetWidth;
+                const h = popup.offsetHeight;
+
+                let left = rect.right - w;
+                left = Math.max(
+                    12,
+                    Math.min(left, window.innerWidth - w - 12)
+                );
+
+                let top = rect.bottom + 8;
+
+                if (top + h > window.innerHeight - 12) {
+                    top = rect.top - h - 8;
+                }
+
+                popup.style.left = left + "px";
+                popup.style.top = Math.max(12, top) + "px";
+
+                info.setAttribute("aria-expanded", "true");
+            }
+
+            function closePopup() {
+                clearTimeout(closeTimer);
+                pinned = false;
+                popup.hidden = true;
+                info.setAttribute("aria-expanded", "false");
+            }
+
+            function delayedClose() {
+                clearTimeout(closeTimer);
+                if (!pinned) {
+                    closeTimer = setTimeout(closePopup, 220);
+                }
+            }
+
+            info.addEventListener("mouseenter", openPopup);
+            info.addEventListener("mouseleave", delayedClose);
+            info.addEventListener("focus", openPopup);
+            info.addEventListener("blur", delayedClose);
+
+            popup.addEventListener("mouseenter", () => {
+                clearTimeout(closeTimer);
+            });
+
+            popup.addEventListener("mouseleave", delayedClose);
+
+            info.addEventListener("click", e => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                if (pinned) {
+                    closePopup();
+                } else {
+                    pinned = true;
+                    openPopup();
+                }
+            });
+
+            panel.addEventListener("keydown", e => {
+                if (e.key === "Escape") closePopup();
+            });
+
+            document.addEventListener("pointerdown", e => {
+                if (!info.isConnected) return;
+
+                if (!popup.contains(e.target) &&
+                    !info.contains(e.target)) {
+                    closePopup();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (info.isConnected && !popup.hidden) {
+                    openPopup();
+                }
+            });
+        }
         panel.querySelectorAll("button[data-language]").forEach(btn => {
             btn.addEventListener("click", () => {
                 const key = btn.dataset.language;
                 expanded[key] = !expanded[key];
 
                 btn.setAttribute("aria-expanded", expanded[key]);
-                btn.nextElementSibling.hidden = !expanded[key];
+                btn.closest(".v8-language-group").querySelector(".v8-details").hidden = !expanded[key];
             });
         });
     }
