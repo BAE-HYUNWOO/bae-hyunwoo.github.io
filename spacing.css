@@ -30,3 +30,10 @@
 #main #experience .entry div,
 #main .v135-focus ul,
 #main .v135-focus li { line-height: 1.1 !important; }
+
+/* V15.4: coursework body, including non-paragraph markup. */
+#main #coursework,
+#main #coursework :is(div, article, p, ul, ol, li, span, a, small),
+#main .bottom > :nth-child(2) :is(div, article, p, ul, ol, li, span, a, small) {
+  line-height: 1.1 !important;
+}
