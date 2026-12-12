@@ -2,7 +2,7 @@
 .v120-profile-photo:focus-visible{outline:2px solid var(--blue,#245a8d);outline-offset:3px}
 .v141-lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:40px 20px 24px;border:0;background:transparent;overflow:hidden;box-sizing:border-box}
 .v141-lightbox[open]{display:flex;align-items:center;justify-content:center}
-.v141-lightbox::backdrop{background:rgba(10,18,30,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.v141-lightbox::backdrop{background:rgba(10,18,30,.48);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .v141-lightbox>img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:white;border-radius:5px;box-shadow:0 12px 48px #0005;cursor:default}
 .v141-close{position:absolute;top:12px;right:16px;width:36px;height:36px;border:1px solid #ffffff80;border-radius:50%;background:#172b43;color:white;font:28px/1 system-ui;cursor:pointer;display:grid;place-items:center}
 .v141-close:focus-visible{outline:2px solid white;outline-offset:3px}

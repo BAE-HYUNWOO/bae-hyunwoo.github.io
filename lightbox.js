@@ -14,7 +14,7 @@
   function show(url, alt, trigger) {
     if(dialog.open) return;
     previous=trigger; oldOverflow=document.body.style.overflow;
-    image.src=url; image.alt=alt || 'Image preview';
+    image.removeAttribute('src'); image.alt=alt || 'Image preview'; image.src=url;
     dialog.showModal(); document.body.style.overflow='hidden'; close.focus();
   }
   close.addEventListener('click',()=>dialog.close());
@@ -32,5 +32,5 @@
   document.addEventListener('click',activate,true);
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ') && e.target instanceof Element && e.target.matches(profile)) activate(e);});
   function enhance(){document.querySelectorAll(profile).forEach(p=>{if(!p.hasAttribute('tabindex'))p.tabIndex=0;if(!p.hasAttribute('role'))p.setAttribute('role','button');});}
-  enhance(); new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
+  enhance(); new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1&&(n.matches(profile)||n.querySelector(profile))){enhance();return;}}).observe(document.body,{childList:true,subtree:true});
 })();
