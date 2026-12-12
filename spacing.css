@@ -59,3 +59,10 @@
 #main :is(#skills,#coursework,#experience) h3 {margin-bottom:4px!important;}
 #main :is(#skills,#coursework,#experience) p {line-height:1.2!important;}
 @media(max-width:760px){#profile .v120-profile-photo {width:94px!important;height:141px!important;}}
+
+/* V15.6: compact vertical gaming list. */
+#main #gaming .gaming-grid {grid-template-columns:minmax(0,1fr)!important;gap:2px!important;max-width:760px;}
+#main #gaming .gaming-item {display:grid!important;grid-template-columns:170px minmax(0,1fr);align-items:center!important;gap:8px;padding:2px 4px!important;}
+#main #gaming .v144-details {display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin-left:0!important;text-align:left!important;gap:4px 14px;}
+#main #gaming .v144-line {justify-content:flex-start;white-space:nowrap;}
+@media(max-width:560px){#main #gaming .gaming-item {grid-template-columns: minmax(0,1fr);gap:2px;}#main #gaming .v144-details {padding-left:24px;}}
