@@ -1,0 +1,11 @@
+/* V15.1: compact body leading; preserve font sizes and layout. */
+#main .bio p,
+#main .v135-focus ul,
+#main .v135-focus li,
+#main #skills p,
+#main #coursework p,
+#main #experience p,
+#main .bottom p,
+#main .entry p { line-height: 1.35 !important; }
+#main #research .project-topic,
+#main #research .project-methods { line-height: 1.3 !important; }
