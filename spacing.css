@@ -22,3 +22,11 @@
   stroke: currentColor !important;
   opacity: 1 !important;
 }
+
+/* V15.3: selected body text only; keep headings and other sections unchanged. */
+#main #skills p,
+#main #coursework p,
+#main #experience p,
+#main #experience .entry div,
+#main .v135-focus ul,
+#main .v135-focus li { line-height: 1.1 !important; }
