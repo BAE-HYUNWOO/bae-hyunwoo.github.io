@@ -66,3 +66,57 @@
 #main #gaming .v144-details {display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin-left:0!important;text-align:left!important;gap:4px 14px;}
 #main #gaming .v144-line {justify-content:flex-start;white-space:nowrap;}
 @media(max-width:560px){#main #gaming .gaming-item {grid-template-columns: minmax(0,1fr);gap:2px;}#main #gaming .v144-details {padding-left:24px;}}
+
+/* V15.7 START */
+
+#main #gaming {
+    position: static !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    align-self: flex-end !important;
+    justify-self: end !important;
+    box-sizing: border-box;
+}
+
+#main #gaming .gaming-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 100% !important;
+    gap: 4px !important;
+}
+
+#main #gaming .gaming-item {
+    grid-template-columns: 120px minmax(0, 1fr) !important;
+    gap: 6px !important;
+    padding: 3px 0 !important;
+}
+
+#main #gaming .gaming-item strong {
+    font-size: 11px !important;
+}
+
+#main #gaming .v144-details {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 2px !important;
+    padding-left: 0 !important;
+}
+
+#main #gaming .v144-line {
+    justify-content: flex-end !important;
+    white-space: normal !important;
+}
+
+#main #gaming .v144-line span {
+    font-size: 11px !important;
+}
+
+@media (max-width: 560px) {
+    #main #gaming {
+        max-width: min(300px, 100%) !important;
+    }
+}
+
+/* V15.7 END */
